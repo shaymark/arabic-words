@@ -12,6 +12,7 @@ const gameContainer = document.getElementById('gameContainer');
 const categoryButtons = document.getElementById('categoryButtons');
 const startBtn = document.getElementById('startBtn');
 const wordDisplay = document.getElementById('wordDisplay');
+const wordEmoji = document.getElementById('wordEmoji');
 const sourceWord = document.getElementById('sourceWord');
 const speakBtn = document.getElementById('speakBtn');
 const optionsGrid = document.getElementById('optionsGrid');
@@ -84,7 +85,8 @@ function showQuestion() {
   const word = currentWords[currentIndex];
   const isHeToAr = currentMode === 'he-to-ar';
 
-  // הצגת המילה
+  // הצגת תמונה/אימוג'י ליד המילה
+  wordEmoji.textContent = word.emoji || '📝';
   sourceWord.textContent = isHeToAr ? word.he : word.ar;
   sourceWord.className = 'word ' + (isHeToAr ? 'hebrew' : 'arabic');
   sourceWord.lang = isHeToAr ? 'he' : 'ar';
@@ -107,13 +109,21 @@ function showQuestion() {
 
   const options = [correctAnswer, ...wrongOptions].sort(() => Math.random() - 0.5);
 
+  // מפה של טקסט->אימוג'י (להצגה באפשרויות)
+  const textToEmoji = {};
+  allCategoryWords.forEach(w => {
+    textToEmoji[isHeToAr ? w.ar : w.he] = w.emoji || '📝';
+  });
+
   optionsGrid.innerHTML = '';
   options.forEach(opt => {
     const btn = document.createElement('button');
     btn.className = 'option-btn';
-    btn.textContent = opt;
+    const emoji = textToEmoji[opt];
+    btn.innerHTML = emoji ? `<span class="option-emoji">${emoji}</span><span class="option-text">${opt}</span>` : opt;
     btn.lang = isHeToAr ? 'ar' : 'he';
     btn.dir = 'rtl';
+    btn.dataset.value = opt;
     btn.addEventListener('click', () => handleAnswer(opt, correctAnswer, btn));
     optionsGrid.appendChild(btn);
   });
@@ -136,7 +146,8 @@ function handleAnswer(selected, correct, btnEl) {
   // הדגשת התשובה
   document.querySelectorAll('.option-btn').forEach(b => {
     b.disabled = true;
-    if (b.textContent === correct) {
+    const btnValue = b.dataset.value || b.textContent.trim();
+    if (btnValue === correct) {
       b.classList.add('correct');
     }
     if (b === btnEl && !isCorrect) {
