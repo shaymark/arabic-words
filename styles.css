@@ -1,0 +1,368 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream: #f5f0e8;
+  --sand: #e8dfd0;
+  --terracotta: #c97064;
+  --terracotta-dark: #a85a4f;
+  --olive: #6b7b6b;
+  --dark: #2c2c2c;
+  --success: #5a8f5a;
+  --error: #c45c5c;
+}
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: linear-gradient(135deg, #f5f0e8 0%, #e8dfd0 50%, #ddd4c4 100%);
+  min-height: 100vh;
+  color: var(--dark);
+  direction: rtl;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--olive);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Mode Selection */
+.mode-selection h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--dark);
+}
+
+.mode-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+  background: white;
+  border: 2px solid var(--sand);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  text-align: right;
+}
+
+.mode-btn:hover {
+  border-color: var(--terracotta);
+  background: #fffbf7;
+}
+
+.mode-btn.active {
+  border-color: var(--terracotta);
+  background: linear-gradient(135deg, #fff9f5 0%, #fff5f0 100%);
+  box-shadow: 0 2px 12px rgba(201, 112, 100, 0.2);
+}
+
+.mode-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 0.25rem;
+}
+
+.mode-desc {
+  font-size: 0.9rem;
+  color: var(--olive);
+}
+
+/* Category */
+.category-selection h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--dark);
+}
+
+.category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.category-btn {
+  padding: 0.6rem 1rem;
+  background: white;
+  border: 2px solid var(--sand);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.category-btn:hover {
+  border-color: var(--terracotta);
+}
+
+.category-btn.active {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: white;
+}
+
+/* Start Button */
+.start-btn {
+  width: 100%;
+  padding: 1rem 2rem;
+  background: var(--terracotta);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.start-btn:hover {
+  background: var(--terracotta-dark);
+  transform: translateY(-1px);
+}
+
+/* Game Container */
+.hidden {
+  display: none !important;
+}
+
+.game-container {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Progress */
+.progress-bar {
+  position: relative;
+  height: 8px;
+  background: var(--sand);
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--terracotta);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  position: absolute;
+  left: 0;
+  top: -1.75rem;
+  font-size: 0.85rem;
+  color: var(--olive);
+}
+
+/* Card */
+.card-container {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.word-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+  border-radius: 12px;
+}
+
+.word {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.word.hebrew {
+  font-family: 'Heebo', sans-serif;
+}
+
+.word.arabic {
+  font-family: 'Amiri', serif;
+  font-size: 2.25rem;
+}
+
+.speak-btn {
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: var(--terracotta);
+  color: white;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.speak-btn:hover {
+  background: var(--terracotta-dark);
+  transform: scale(1.05);
+}
+
+/* Options */
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.option-btn {
+  padding: 1rem 1.25rem;
+  background: white;
+  border: 2px solid var(--sand);
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: right;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--terracotta);
+  background: #fffbf7;
+}
+
+.option-btn:disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.option-btn.correct {
+  border-color: var(--success);
+  background: #e8f5e8;
+}
+
+.option-btn.wrong {
+  border-color: var(--error);
+  background: #fce8e8;
+}
+
+/* Feedback */
+.feedback {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.feedback.correct {
+  background: #e8f5e8;
+  border: 1px solid var(--success);
+}
+
+.feedback.wrong {
+  background: #fce8e8;
+  border: 1px solid var(--error);
+}
+
+.feedback-text {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.next-btn {
+  padding: 0.6rem 1.5rem;
+  background: var(--terracotta);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.next-btn:hover {
+  background: var(--terracotta-dark);
+}
+
+/* Score Display */
+.score-display {
+  text-align: center;
+  padding: 2rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.score-display h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--dark);
+}
+
+.score-text {
+  font-size: 1.1rem;
+  color: var(--olive);
+  margin-bottom: 1.5rem;
+}
+
+.restart-btn {
+  padding: 1rem 2rem;
+  background: var(--terracotta);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.restart-btn:hover {
+  background: var(--terracotta-dark);
+}

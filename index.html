@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>לימוד מילים בערבית | Hebrew to Arabic</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>🌙 לימוד מילים בערבית</h1>
+      <p class="subtitle">אוצר מילים בסיסי לדוברי עברית</p>
+    </header>
+
+    <div class="mode-selection" id="modeSelection">
+      <h2>בחר כיוון לימוד</h2>
+      <div class="mode-buttons">
+        <button class="mode-btn active" data-mode="he-to-ar">
+          <span class="mode-label">עברית → ערבית</span>
+          <span class="mode-desc">רואה מילה בעברית, בוחר תרגום בערבית</span>
+        </button>
+        <button class="mode-btn" data-mode="ar-to-he">
+          <span class="mode-label">ערבית → עברית</span>
+          <span class="mode-desc">רואה מילה בערבית, בוחר תרגום בעברית</span>
+        </button>
+      </div>
+      <div class="category-selection">
+        <h3>בחר קטגוריה</h3>
+        <div class="category-buttons" id="categoryButtons"></div>
+      </div>
+      <button class="start-btn" id="startBtn">התחל לתרגל</button>
+    </div>
+
+    <div class="game-container hidden" id="gameContainer">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-text" id="progressText">1 / 10</span>
+      </div>
+
+      <div class="card-container">
+        <div class="word-display" id="wordDisplay">
+          <span class="word" id="sourceWord"></span>
+          <button class="speak-btn" id="speakBtn" title="השמע את המילה">
+            🔊
+          </button>
+        </div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div class="feedback hidden" id="feedback">
+          <span class="feedback-text" id="feedbackText"></span>
+          <button class="next-btn" id="nextBtn">הבא →</button>
+        </div>
+      </div>
+
+      <div class="score-display hidden" id="scoreDisplay">
+        <h2>סיימת!</h2>
+        <p class="score-text">צדקת ב-<span id="correctCount">0</span> מתוך <span id="totalCount">0</span> מילים</p>
+        <button class="restart-btn" id="restartBtn">תרגול נוסף</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
